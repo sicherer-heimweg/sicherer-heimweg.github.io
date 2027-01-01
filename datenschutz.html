@@ -3,15 +3,15 @@
 <title>Datenschutzerklärung - Sicherer Heimweg</title><link rel="stylesheet" href="style.css">
 </head><body><header><div class="in"><a href="index.html"><strong>Sicherer Heimweg</strong></a><nav><a href="index.html">Start</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></nav></div></header><main>
 <h1>Datenschutzerklärung</h1>
-<p>Stand: 25.12.2026. Gilt für die Android-App "Sicherer Heimweg" (Paket de.sichererheimweg.app) und diese Website.</p>
+<p>Stand: 01.01.2027. Gilt für die App "Sicherer Heimweg" für Android und iPhone (de.sichererheimweg.app) und diese Website.</p>
 
 <h2>1. Verantwortlicher</h2>
 <p><span data-k="name"></span><br><span data-k="anschrift"></span><br>E-Mail: <span data-k="mail"></span></p>
 
 <h2>2. Kurzfassung</h2>
 <ul>
-<li>Die App hat kein Konto, keine Werbung, keine Analyse und kein Tracking. Das Abo läuft über Google Play; Zahlungsdaten sieht nur Google.</li>
-<li>Es gelangen <strong>keine Daten an mich als Entwickler</strong>. Ich betreibe keinen eigenen Server für die App.</li>
+<li>Die App hat kein Konto, keine Werbung, keine Analyse und kein Tracking. Das Abo läuft über Google Play (Android) oder den App Store (iPhone); Zahlungsdaten sieht nur Google oder Apple.</li>
+<li>Es gelangen <strong>keine Daten an mich als Entwickler</strong>. Die Kartendateien für die Wege liegen beim Anbieter Cloudflare; die Route selbst berechnet dein Gerät.</li>
 <li>Für die Funktion der App werden Daten direkt von deinem Gerät an die unten genannten Dienste Dritter gesendet.</li>
 <li>Der Standort wird nur verwendet, solange die App geöffnet ist oder eine von dir gestartete Navigation läuft. Die Navigation läuft auch bei ausgeschaltetem Bildschirm weiter; eine Mitteilung zeigt das die ganze Zeit an, und „Beenden“ stoppt es sofort. Sonst greift die App nie auf deinen Standort zu.</li>
 </ul>
@@ -24,10 +24,10 @@
 <tr><td>Dienst im Vordergrund, Mitteilungen, Gerät wach halten</td><td>Navigation bei ausgeschaltetem Bildschirm: Die Mitteilung zeigt den nächsten Abzweig</td></tr>
 <tr><td>Vibration</td><td>Hinweis am Abzweig</td></tr>
 </table>
-<p>Die Standortberechtigung erteilst du in einem Systemdialog. Du kannst sie jederzeit in den Android-Einstellungen widerrufen. Ohne Standort gibst du Start und Ziel von Hand an; die Navigation und die blaue Standort-Anzeige gehen dann nicht.</p>
+<p>Die Standortberechtigung erteilst du in einem Systemdialog. Du kannst sie jederzeit in den Einstellungen deines Handys widerrufen. Ohne Standort gibst du Start und Ziel von Hand an; die Navigation und die blaue Standort-Anzeige gehen dann nicht.</p>
 
 <h2>4. Datenflüsse an Dritte</h2>
-<p>Die folgenden Dienste erhalten bei der Nutzung technisch bedingt mindestens deine IP-Adresse, Datum und Uhrzeit sowie die übermittelten Inhalte. Die Übertragung erfolgt verschlüsselt (HTTPS). Die Dienste sind eigenständig für ihre Datenverarbeitung verantwortlich; ich habe keinen Einfluss auf deren Protokollierung.</p>
+<p>Die folgenden Dienste erhalten bei der Nutzung technisch bedingt mindestens deine IP-Adresse, Datum und Uhrzeit sowie die übermittelten Inhalte. Die Übertragung erfolgt verschlüsselt (HTTPS). Die Dienste sind eigenständig für ihre Datenverarbeitung verantwortlich; ich habe keinen Einfluss auf deren Protokollierung. Ausnahme ist Cloudflare (Abschnitt 4.2): Dieser Anbieter arbeitet in meinem Auftrag.</p>
 
 <h3>4.1 Zielsuche: Photon (photon.komoot.io)</h3>
 <ul>
@@ -35,25 +35,21 @@
 <li>Empfänger: Betreiber des Photon-Dienstes (komoot GmbH, Potsdam, Deutschland). Datenschutzhinweise des Betreibers: <a href="https://photon.komoot.io/">photon.komoot.io</a> bzw. <a href="https://www.komoot.com/privacy">komoot.com/privacy</a>.</li>
 </ul>
 
-<h3>4.2 Routenberechnung: Valhalla (valhalla1.openstreetmap.de)</h3>
+<h3>4.2 Wege, Beleuchtung und belebte Orte: Kartendateien bei Cloudflare (heimweg-karten.pages.dev)</h3>
 <ul>
-<li>Übermittelt: <strong>Start- und Zielkoordinaten</strong>, IP-Adresse. Weichst du während der Navigation vom Weg ab, gilt dein aktueller Standort als neuer Start.</li>
-<li>Empfänger: FOSSGIS e.V., Deutschland, Betreiber des Servers.</li>
+<li>Die Route berechnet dein Gerät selbst. Start und Ziel verlassen es dafür nicht.</li>
+<li>Übermittelt: welche <strong>Kartenstücke von etwa 5 × 5 km</strong> dein Gerät braucht (sie verraten ungefähr, in welcher Gegend du unterwegs bist), IP-Adresse.</li>
+<li>Empfänger: Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Cloudflare liefert die Dateien in meinem Auftrag aus (Auftragsverarbeitung, Art. 28 DSGVO). Dabei können Daten in den USA verarbeitet werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert; fällt das weg, gelten die EU-Standardvertragsklauseln. Datenschutzhinweise: <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>.</li>
+<li>Android-Versionen vor 0.9.16 berechnen die Route noch nicht selbst. Sie senden <strong>Start- und Zielkoordinaten</strong> an valhalla1.openstreetmap.de (FOSSGIS e.V., Deutschland) und das <strong>Gebiet entlang der Route</strong> an overpass-api.de, bei Ausfall an overpass.private.coffee (Verein Private.coffee, Österreich), jeweils mit deiner IP-Adresse. Mit dem Update auf 0.9.16 endet das.</li>
 </ul>
 
-<h3>4.3 Beleuchtung und belebte Orte: Overpass (overpass-api.de, Ersatz overpass.private.coffee)</h3>
-<ul>
-<li>Übermittelt: <strong>Koordinaten bzw. Gebiet entlang der Route</strong> (Abfrage von Straßenlaternen und Orten aus OpenStreetMap-Daten), IP-Adresse.</li>
-<li>Empfänger: Betreiber des Overpass-Servers overpass-api.de. Fällt dieser aus, kann die App automatisch einen Ersatzserver unter <code>overpass.private.coffee</code> nutzen. Dieser wird vom gemeinnützigen Verein Private.coffee in <strong>Österreich</strong> (EU) betrieben und erhält dann die genannten Koordinaten und deine IP-Adresse. Angaben des Betreibers: <a href="https://overpass.private.coffee/">overpass.private.coffee</a>.</li>
-</ul>
-
-<h3>4.4 Karte: OpenFreeMap (tiles.openfreemap.org)</h3>
+<h3>4.3 Karte: OpenFreeMap (tiles.openfreemap.org)</h3>
 <ul>
 <li>Übermittelt: Anfragen nach Kartenstücken (sie verraten ungefähr, welchen Kartenausschnitt du ansiehst), IP-Adresse, ggf. Browser-/App-Kennung.</li>
 <li>Empfänger: Hyperknot Software Kft., Petofi Sandor utca 48., 2724 Ujlengyel, Ungarn (EU). Nach eigenen Angaben stehen die Server in Deutschland und Finnland, ausgeliefert wird über Cloudflare (EU-Standardvertragsklauseln). Es gibt keine Cookies, Zugriffsprotokolle enthalten keine IP-Adressen und werden nach 7 Tagen gelöscht. Datenschutzerklärung: <a href="https://openfreemap.org/privacy/">openfreemap.org/privacy</a>.</li>
 </ul>
 
-<h3>4.5 Rechtsgrundlagen</h3>
+<h3>4.4 Rechtsgrundlagen</h3>
 <ul>
 <li>Verarbeitung deines Standorts auf dem Gerät und Weitergabe an die Dienste: <strong>Einwilligung</strong> (Art. 6 Abs. 1 lit. a DSGVO) durch die Standortfreigabe und die aktive Nutzung der Such- und Routenfunktion. Widerruf jederzeit mit Wirkung für die Zukunft (Standortfreigabe entziehen, App nicht nutzen).</li>
 <li>Übrige Datenübermittlung zur Bereitstellung der von dir gewählten Funktion: Erfüllung des Nutzungsverhältnisses (Art. 6 Abs. 1 lit. b DSGVO) und berechtigtes Interesse an einer funktionsfähigen App (Art. 6 Abs. 1 lit. f DSGVO).</li>
@@ -61,12 +57,12 @@
 
 <h2>5. Funktionen ohne Datenübertragung durch die App</h2>
 <ul>
-<li><strong>Standort teilen:</strong> Die App öffnet das Android-Teilen-Menü. Ob, mit wem und über welche App du teilst, entscheidest allein du. Die App sendet selbst nichts. Für die Weitergabe gilt dann die Datenschutzerklärung der gewählten App.</li>
+<li><strong>Standort teilen:</strong> Die App öffnet das Teilen-Menü deines Handys. Ob, mit wem und über welche App du teilst, entscheidest allein du. Die App sendet selbst nichts. Für die Weitergabe gilt dann die Datenschutzerklärung der gewählten App.</li>
 <li><strong>Notruf-Knopf:</strong> Öffnet die Telefon-App mit der Nummer 110. Der Anruf startet erst, wenn du ihn bestätigst. Die App übermittelt dabei weder Standort noch andere Daten und ersetzt keinen Notruf.</li>
 </ul>
 
 <h2>6. Lokale Speicherung</h2>
-<p>Die App speichert Kartendaten zwischen (Cache, IndexedDB im App-Speicher deines Geräts), um Ladezeiten und Datenverbrauch zu senken. Gemerkte Orte und Routen, der Verlauf deiner Ziele und der zuletzt gezeigte Kartenausschnitt liegen ebenfalls nur dort. Diese Daten bleiben auf deinem Gerät und werden nicht in das Google-Backup übernommen. Einzelne Einträge löschst du in der App unter Menü. Alles zusammen kannst du über Android-Einstellungen > Apps > Sicherer Heimweg > Speicher löschen oder durch Deinstallation entfernen.</p>
+<p>Die App speichert Kartendaten zwischen (Cache, IndexedDB im App-Speicher deines Geräts), um Ladezeiten und Datenverbrauch zu senken. Gemerkte Orte und Routen, der Verlauf deiner Ziele und der zuletzt gezeigte Kartenausschnitt liegen ebenfalls nur dort. Diese Daten bleiben auf deinem Gerät und werden nicht in das Google- oder iCloud-Backup übernommen. Einzelne Einträge löschst du in der App unter Menü. Alles zusammen kannst du über Android-Einstellungen > Apps > Sicherer Heimweg > Speicher löschen oder durch Deinstallation entfernen.</p>
 
 <h2>7. Was nicht passiert</h2>
 <p>Kein Nutzerkonto, keine Werbung, keine Werbe-ID, keine Analyse- oder Absturz-Dienste, keine Nutzerprofile, keine Weitergabe an den Entwickler, keine Verwendung von Künstlicher Intelligenz, kein Standort, wenn die App geschlossen ist und keine Navigation läuft.</p>
